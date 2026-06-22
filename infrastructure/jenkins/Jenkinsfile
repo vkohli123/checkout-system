@@ -1,0 +1,8 @@
+pipeline {
+  agent any
+  stages {
+    stage('Backend Tests') { steps { dir('backend') { sh 'mvn clean test' } } }
+    stage('Frontend Build') { steps { dir('frontend') { sh 'npm install && npm run build' } } }
+    stage('Docker Build') { steps { sh 'docker compose -f infrastructure/docker-compose.yml build' } }
+  }
+}

@@ -1,0 +1,4 @@
+export const API_BASE=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
+export type Product={id:string;name:string;description:string;price:number;stockQuantity:number;imageUrl:string};
+export const demoProducts:Product[]=[{id:"prod_1",name:"AeroPay Terminal",description:"Secure compact checkout terminal with real-time authorization.",price:129,stockQuantity:200,imageUrl:"/products/terminal.svg"},{id:"prod_2",name:"Velocity Wallet Pro",description:"Premium digital wallet kit for instant payment demos.",price:249,stockQuantity:120,imageUrl:"/products/wallet.svg"},{id:"prod_3",name:"Atlas Checkout SDK",description:"Developer-grade checkout SDK package for resilient carts.",price:79,stockQuantity:500,imageUrl:"/products/sdk.svg"}];
+export async function getProducts(){try{const r=await fetch(`${API_BASE}/api/products`,{cache:"no-store"}); if(!r.ok) throw new Error("api"); return await r.json()}catch{return demoProducts}}

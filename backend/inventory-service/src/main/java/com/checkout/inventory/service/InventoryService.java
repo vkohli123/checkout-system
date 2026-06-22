@@ -1,0 +1,8 @@
+package com.checkout.inventory.service;
+import com.checkout.common.events.*; import com.checkout.inventory.domain.*; import com.checkout.inventory.repository.*; import org.springframework.kafka.core.KafkaTemplate; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.util.*;
+@Service public class InventoryService{
+ private final ProductRepository products; private final InventoryReservationRepository reservations; private final KafkaTemplate<String,CheckoutEvent> kafka;
+ public InventoryService(ProductRepository p,InventoryReservationRepository r,KafkaTemplate<String,CheckoutEvent> k){products=p;reservations=r;kafka=k;}
+ @Transactional public void reserve(CheckoutEvent e){boolean ok=true;String reason="reserved"; for(var item:e.items()){ if(reservations.existsByOrderIdAndProductId(e.orderId(),item.productId())) continue; var p=products.findById(item.productId()).orElse(null); if(p==null||!p.reserve(item.quantity())){ok=false;reason="Insufficient stock: "+item.productId();break;} products.save(p); reservations.save(new InventoryReservation(e.orderId(),item.productId(),item.quantity(),"RESERVED")); } String topic=ok?Topics.INVENTORY_RESERVED:Topics.INVENTORY_REJECTED; kafka.send(topic,e.orderId(),CheckoutEvent.of(topic,e.orderId(),e.userId(),e.correlationId(),e.idempotencyKey(),e.amount(),e.items(),Map.of("reason",reason,"last4",e.metadata().getOrDefault("last4","4242"))));}
+ @Transactional public void release(CheckoutEvent e){for(var r:reservations.findByOrderIdAndStatus(e.orderId(),"RESERVED")){products.findById(r.productId).ifPresent(p->{p.release(r.quantity);products.save(p);});r.release();reservations.save(r);}}
+}

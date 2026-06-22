@@ -1,0 +1,1 @@
+See `infrastructure/mysql/init.sql` for executable MySQL schema and seed data.\n

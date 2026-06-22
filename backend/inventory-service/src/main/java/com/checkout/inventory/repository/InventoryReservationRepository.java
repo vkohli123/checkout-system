@@ -1,0 +1,2 @@
+package com.checkout.inventory.repository; import com.checkout.inventory.domain.InventoryReservation; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*;
+public interface InventoryReservationRepository extends JpaRepository<InventoryReservation,Long>{ boolean existsByOrderIdAndProductId(String orderId,String productId); List<InventoryReservation> findByOrderIdAndStatus(String orderId,String status); }

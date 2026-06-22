@@ -1,0 +1,1 @@
+package com.checkout.payment.repository; import com.checkout.payment.domain.Payment; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface PaymentRepository extends JpaRepository<Payment,String>{Optional<Payment> findByIdempotencyKey(String idempotencyKey);}

@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+.vscode/
+target/
+node_modules/
+.next/
+.env
+*.log
+load-tests/*.jtl

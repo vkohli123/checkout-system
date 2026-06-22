@@ -1,0 +1,13 @@
+server.port: 8082
+spring:
+  application.name: inventory-service
+  datasource:
+    url: ${INVENTORY_DB_URL:jdbc:mysql://localhost:3306/inventorydb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USER:checkout}
+    password: ${MYSQL_PASSWORD:checkout}
+  jpa.hibernate.ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer.group-id: inventory-service
+    consumer.auto-offset-reset: earliest
+management.endpoints.web.exposure.include: health,info,metrics,prometheus

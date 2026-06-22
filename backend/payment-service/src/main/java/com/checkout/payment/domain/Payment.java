@@ -1,0 +1,3 @@
+package com.checkout.payment.domain; import jakarta.persistence.*; import java.math.BigDecimal; import java.time.Instant;
+@Entity @Table(name="payments",indexes=@Index(name="uk_payment_idem",columnList="idempotency_key",unique=true))
+public class Payment{ @Id public String id; public String orderId; public BigDecimal amount; public String status; public String idempotencyKey; public String transactionReference; public Instant createdAt=Instant.now(); public Instant updatedAt=Instant.now(); protected Payment(){} public Payment(String id,String o,BigDecimal a,String s,String key,String ref){this.id=id;orderId=o;amount=a;status=s;idempotencyKey=key;transactionReference=ref;}}

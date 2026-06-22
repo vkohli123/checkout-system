@@ -1,0 +1,14 @@
+server.port: 8083
+spring:
+  application.name: payment-service
+  datasource:
+    url: ${PAYMENT_DB_URL:jdbc:mysql://localhost:3306/paymentdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${MYSQL_USER:checkout}
+    password: ${MYSQL_PASSWORD:checkout}
+  jpa.hibernate.ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer.group-id: payment-service
+    consumer.auto-offset-reset: earliest
+  data.redis.host: ${REDIS_HOST:localhost}
+management.endpoints.web.exposure.include: health,info,metrics,prometheus

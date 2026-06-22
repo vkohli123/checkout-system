@@ -1,0 +1,1 @@
+package com.checkout.notification.repository; import com.checkout.notification.domain.NotificationLog; import org.springframework.data.jpa.repository.JpaRepository; public interface NotificationLogRepository extends JpaRepository<NotificationLog,Long>{}

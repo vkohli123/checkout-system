@@ -1,0 +1,3 @@
+package com.checkout.inventory.domain; import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="inventory_reservations",indexes=@Index(name="uk_res_order_product",columnList="order_id,product_id",unique=true))
+public class InventoryReservation{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; public String orderId; public String productId; public int quantity; public String status; public Instant createdAt=Instant.now(); public Instant updatedAt=Instant.now(); protected InventoryReservation(){} public InventoryReservation(String o,String p,int q,String s){orderId=o;productId=p;quantity=q;status=s;} public void release(){status="RELEASED";updatedAt=Instant.now();}}

@@ -1,0 +1,1 @@
+package com.checkout.inventory.repository; import com.checkout.inventory.domain.Product; import org.springframework.data.jpa.repository.JpaRepository; public interface ProductRepository extends JpaRepository<Product,String>{}

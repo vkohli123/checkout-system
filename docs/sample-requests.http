@@ -1,0 +1,27 @@
+### Products
+GET http://localhost:8080/api/products
+
+### Checkout success
+POST http://localhost:8080/api/checkout
+Content-Type: application/json
+Idempotency-Key: idem-demo-001
+X-Correlation-Id: corr-demo-001
+
+{
+  "userId": "user_123",
+  "items": [{ "productId": "prod_1", "quantity": 2 }],
+  "paymentMethod": { "type": "CARD", "last4": "4242" },
+  "idempotencyKey": "idem-demo-001"
+}
+
+### Checkout failure
+POST http://localhost:8080/api/checkout
+Content-Type: application/json
+Idempotency-Key: idem-fail-001
+
+{
+  "userId": "user_123",
+  "items": [{ "productId": "prod_1", "quantity": 1 }],
+  "paymentMethod": { "type": "CARD", "last4": "0000" },
+  "idempotencyKey": "idem-fail-001"
+}

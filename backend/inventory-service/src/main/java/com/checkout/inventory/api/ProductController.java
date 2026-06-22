@@ -1,0 +1,2 @@
+package com.checkout.inventory.api; import com.checkout.inventory.repository.ProductRepository; import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/api/products") public class ProductController{private final ProductRepository repo; public ProductController(ProductRepository r){repo=r;} @GetMapping public Object all(){return repo.findAll();} @GetMapping("/{id}") public Object one(@PathVariable String id){return repo.findById(id).orElseThrow();}}

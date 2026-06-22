@@ -1,0 +1,1 @@
+package com.checkout.order.api.dto; public record CheckoutResponse(String orderId,String status,String message){}

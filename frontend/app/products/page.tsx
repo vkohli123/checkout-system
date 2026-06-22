@@ -1,0 +1,2 @@
+import {getProducts} from "@/lib/api"; import {ProductCard} from "@/components/product-card";
+export default async function Products(){const products=await getProducts();return <div className="mx-auto min-h-screen max-w-7xl px-6 py-14"><p className="text-sm uppercase tracking-[.35em] text-blue-300">Catalog</p><h1 className="mt-3 text-4xl font-semibold">Premium checkout products</h1><div className="mt-10 grid gap-6 md:grid-cols-3">{products.map((p:any)=><ProductCard key={p.id} product={p}/>)}</div></div>}
